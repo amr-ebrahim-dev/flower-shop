@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  Petal & Stem - a simple one-page flower shop website
+  Built with plain HTML, CSS and JavaScript (no frameworks).
+
+  How it fits together:
+    index.html -> the page content (this file)
+    style.css  -> all the colours, fonts and layout
+    script.js  -> the mobile menu + the cart counter
+============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Makes the page fit phone screens properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petal &amp; Stem | Fresh Flower Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAVIGATION ===================== -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="#home">Petal &amp; Stem</a>
+
+      <!-- Hamburger button: only visible on small screens (see style.css) -->
+      <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- The nav links. script.js adds the "open" class here on mobile. -->
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <!-- Simple cart button: the number is updated by script.js -->
+          <button class="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="home" class="hero container">
+    <div class="hero-text">
+      <p class="hero-kicker">Fresh flowers, every morning</p>
+      <h1>Say it with flowers.</h1>
+      <p class="hero-sub">
+        Hand-tied bouquets made to order in our little corner shop.
+        Order before noon for same-day delivery in the city.
+      </p>
+      <a class="btn" href="#shop">Browse bouquets</a>
+    </div>
+    <div class="hero-image">
+      <img src="assets/pexels-931159.jpg" alt="A hand-tied bouquet of red, peach and white roses" />
+    </div>
+  </section>
+
+  <!-- ===================== SHOP / PRODUCTS ===================== -->
+  <section id="shop" class="section container">
+    <h2>Our bouquets</h2>
+    <p class="section-sub">Four favourites, made fresh each day.</p>
+
+    <div class="product-grid">
+      <!-- One card per product. The "Add to cart" buttons are wired up in script.js -->
+      <article class="product-card">
+        <img src="assets/pexels-5714431.jpg" alt="Bouquet of red roses" />
+        <div class="product-info">
+          <h3>Classic Red Roses</h3>
+          <p>A dozen long-stem red roses with eucalyptus.</p>
+          <div class="product-row">
+            <span class="price">$45</span>
+            <button class="btn btn-small add-to-cart">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="assets/pexels-23731967.jpg" alt="Bouquet of pink roses" />
+        <div class="product-info">
+          <h3>Blush Pink Bouquet</h3>
+          <p>Soft pink roses wrapped in kraft paper.</p>
+          <div class="product-row">
+            <span class="price">$38</span>
+            <button class="btn btn-small add-to-cart">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="assets/pexels-25912580.jpg" alt="Bouquet of white roses" />
+        <div class="product-info">
+          <h3>White Rose Elegance</h3>
+          <p>Pure white roses for weddings and gifts.</p>
+          <div class="product-row">
+            <span class="price">$42</span>
+            <button class="btn btn-small add-to-cart">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="assets/pexels-4421048.jpg" alt="Bright colourful rose bouquet" />
+        <div class="product-info">
+          <h3>Spring Mix</h3>
+          <p>A cheerful mix of the season's brightest blooms.</p>
+          <div class="product-row">
+            <span class="price">$35</span>
+            <button class="btn btn-small add-to-cart">Add to cart</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about" class="section section-alt">
+    <div class="container about-grid">
+      <img src="assets/pexels-1563650.jpg" alt="Pink flowers in a vase in the shop" />
+      <div>
+        <h2>A small shop with a big love for flowers</h2>
+        <p>
+          Petal &amp; Stem opened in 2015 with one simple idea: fresh,
+          seasonal flowers should be easy to buy and a joy to give.
+          Every bouquet is tied by hand and no two are exactly the same.
+        </p>
+        <p>
+          We source from local growers wherever we can, and anything we
+          don't sell by closing time goes to the hospice down the road.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT / FOOTER ===================== -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Visit us</h3>
+        <p>14 Rosewater Lane<br />Open Mon&ndash;Sat, 9am&ndash;6pm</p>
+      </div>
+      <div>
+        <h3>Order</h3>
+        <p>Call (555) 014-2210<br />or email hello@petalandstem.example</p>
+      </div>
+      <div>
+        <h3>Follow</h3>
+        <p>@petalandstem on Instagram and Facebook</p>
+      </div>
+    </div>
+    <p class="footer-note">
+      &copy; 2026 Petal &amp; Stem. Photos: Pexels.com (free licence) -
+      photo IDs 931159, 5714431, 23731967, 25912580, 4421048, 1563650.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
