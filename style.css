@@ -1,0 +1,337 @@
+/* ============================================================
+   Petal & Stem - stylesheet
+   All colours live in the variables below, so changing the
+   whole theme means editing a few lines instead of every rule.
+   ============================================================ */
+
+:root {
+  --green: #3e5c4b;        /* main brand colour: deep leaf green */
+  --green-dark: #2c4437;   /* darker green for hover states     */
+  --rose: #e8a2a8;         /* soft rose pink accent             */
+  --cream: #faf6f0;        /* page background                   */
+  --white: #ffffff;
+  --text: #333333;         /* main text colour                  */
+  --text-light: #6b6b6b;   /* secondary text                    */
+  --radius: 14px;          /* corner rounding used everywhere   */
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding stays inside the element's width */
+}
+
+html {
+  scroll-behavior: smooth; /* nav links glide instead of jumping */
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--green-dark);
+  line-height: 1.2;
+}
+
+/* Centered column that never gets wider than 1100px */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--green);
+  color: var(--white);
+  padding: 12px 26px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--green-dark);
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Header / navigation ---------- */
+.site-header {
+  background: var(--white);
+  box-shadow: var(--shadow);
+  position: sticky; /* nav bar follows you as you scroll */
+  top: 0;
+  z-index: 10;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
+.cart-btn {
+  background: var(--rose);
+  border: none;
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Hamburger: hidden on desktop, shown on mobile below */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-toggle span {
+  width: 24px;
+  height: 3px;
+  background: var(--green);
+  border-radius: 2px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* text left, photo right */
+  align-items: center;
+  gap: 40px;
+  padding: 60px 20px;
+}
+
+.hero-kicker {
+  color: var(--rose);
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.hero-sub {
+  color: var(--text-light);
+  margin-bottom: 24px;
+}
+
+.hero-image img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  height: 420px;
+  width: 100%;
+  object-fit: cover; /* fills the box without stretching */
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.section-alt {
+  background: var(--white);
+}
+
+.section-sub {
+  color: var(--text-light);
+  margin: 8px 0 36px;
+}
+
+/* ---------- Product grid ---------- */
+.product-grid {
+  display: grid;
+  /* As many ~240px columns as fit: 4 on desktop, 1 on a phone */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  text-align: left;
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden; /* keeps the photo inside the rounded corners */
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card img {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.product-info p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  flex: 1; /* pushes the price row to the bottom of the card */
+}
+
+/* Price on the left, button on the right */
+.product-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--green);
+}
+
+/* ---------- About ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  text-align: left;
+}
+
+.about-grid img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.about-grid h2 {
+  margin-bottom: 14px;
+}
+
+.about-grid p + p {
+  margin-top: 12px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--green-dark);
+  color: var(--white);
+  padding: 50px 0 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.site-footer h3 {
+  color: var(--rose);
+  margin-bottom: 10px;
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  margin-top: 36px;
+  padding: 0 20px;
+}
+
+/* ---------- Mobile (screens up to 720px wide) ---------- */
+@media (max-width: 720px) {
+  .menu-toggle {
+    display: flex; /* show the hamburger */
+  }
+
+  /* The menu becomes a dropdown under the header... */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    flex-direction: column;
+    padding: 20px;
+    gap: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  /* ...and script.js adds .open when the hamburger is tapped */
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero {
+    grid-template-columns: 1fr; /* stack text above the photo */
+    padding: 40px 20px;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-image img {
+    height: 300px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr; /* stack photo above the text */
+  }
+}
